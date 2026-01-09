@@ -1,26 +1,501 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap');
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================
+   DESIGN SYSTEM - SHYAM FURNITURE & TRADERS
+   A Premium, Handcrafted Aesthetic
+   ============================================ */
+
+@theme {
+  /* Primary Wood Palette - Rich, Warm Tones */
+  --color-wood-900: #1A0F08;
+  --color-wood-800: #2D1A10;
+  --color-wood-700: #3D2518;
+  --color-wood-600: #5C3A24;
+  --color-wood-500: #7A4E32;
+  --color-wood-400: #A67B5B;
+  --color-wood-300: #C4A484;
+  --color-wood-200: #E2D4C8;
+  --color-wood-100: #F5F0EB;
+
+  /* Cream/Neutral Palette */
+  --color-cream-50: #FDFCFA;
+  --color-cream-100: #FAF8F5;
+  --color-cream-200: #F5F1EA;
+  --color-cream-300: #EDE6DB;
+  --color-cream-400: #DDD3C3;
+  --color-cream-500: #C4B5A0;
+
+  /* Accent - Refined Gold */
+  --color-gold-light: #D4B896;
+  --color-gold: #B8956C;
+  --color-gold-dark: #8B6F4E;
+
+  /* Dark Accents */
+  --color-charcoal: #1C1C1C;
+  --color-graphite: #2A2A2A;
+  --color-slate: #3D3D3D;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing Scale */
+  --spacing-section: clamp(1rem, 10vh, 4rem);
+  --spacing-section-lg: clamp(7rem, 18vh, 14rem);
+
+  /* Transitions */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-slow: 800ms;
+  --duration-normal: 500ms;
+  --duration-fast: 300ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================
+   BASE LAYER
+   ============================================ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-cream-100);
+    color: var(--color-wood-800);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-cream-50);
+  }
+
+  /* Refined Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-200);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-wood-400);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-wood-500);
+  }
+
+  /* Focus States */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================
+   TYPOGRAPHY SYSTEM
+   ============================================ */
+
+@layer components {
+  /* Display Typography - Hero Headlines */
+  .text-display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--color-wood-900);
+  }
+
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--color-wood-900);
+  }
+
+  /* Headings */
+  .text-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--color-wood-900);
+  }
+
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-wood-800);
+  }
+
+  .text-h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-wood-800);
+  }
+
+  /* Body Text */
+  .text-body-lg {
+    font-family: var(--font-body);
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--color-wood-600);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--color-wood-600);
+  }
+
+  .text-body-sm {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-wood-500);
+  }
+
+  /* Labels & Captions */
+  .text-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
+
+  .text-caption {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-wood-500);
+  }
+
+  /* ============================================
+     LAYOUT COMPONENTS
+     ============================================ */
+
+  .container {
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1.5rem, 5vw, 4rem);
+    padding-right: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .container-narrow {
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(1.5rem, 5vw, 4rem);
+    padding-right: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .section {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+  }
+
+  .section-lg {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+  }
+
+  /* ============================================
+     DECORATIVE ELEMENTS
+     ============================================ */
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  }
+
+  .divider-short {
+    width: 40px;
+    height: 1px;
+    background-color: var(--color-gold);
+  }
+
+  .accent-diamond {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-gold);
+    transform: rotate(45deg);
+  }
+
+  /* ============================================
+     BUTTON STYLES
+     ============================================ */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 40px;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-premium);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background-color: var(--color-wood-800);
+    color: var(--color-cream-50);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-wood-900);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(45, 26, 16, 0.25);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-wood-800);
+    border: 1px solid var(--color-wood-300);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-wood-800);
+    color: var(--color-cream-50);
+    border-color: var(--color-wood-800);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-gold-dark);
+    padding: 8px 0;
+  }
+
+  .btn-ghost:hover {
+    color: var(--color-wood-800);
+  }
+
+  /* ============================================
+     CARD STYLES
+     ============================================ */
+
+  .card {
+    background-color: var(--color-cream-50);
+    overflow: hidden;
+    transition: all var(--duration-normal) var(--ease-premium);
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(45, 26, 16, 0.12);
+  }
+
+  .card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+
+  .card-image img,
+  .card-image-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-premium);
+  }
+
+  .card:hover .card-image img,
+  .card:hover .card-image-bg {
+    transform: scale(1.05);
+  }
+
+  .card-content {
+    padding: 1.75rem;
+  }
+
+  /* ============================================
+     SCROLL INDICATOR
+     ============================================ */
+
+  .scroll-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  .scroll-hint-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--color-gold), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { 
+      opacity: 0.4;
+      transform: scaleY(0.7);
+    }
+    50% { 
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  /* ============================================
+     IMAGE OVERLAYS
+     ============================================ */
+
+  .overlay-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 50%,
+      rgba(26, 15, 8, 0.4) 100%
+    );
+  }
+
+  .overlay-dark {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(26, 15, 8, 0.6);
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-wood-700), var(--color-gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-texture {
+    position: relative;
+  }
+
+  .bg-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(0.5deg);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
 }
